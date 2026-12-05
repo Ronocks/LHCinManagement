@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>LH Cinema Management</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <h1>LH Cinema Management</h1>
+        <h2>Movie Management</h2>
+        <h3>Add Movie</h3>
+
+        <form id="LHMovForm">
+            <label for="title">Title:</label>
+            <input type="text" id="Title" name="title" required>
+            <br>
+            <label for="genre">Genre:</label>
+            <input type="text" id="Genre" name="genre" required>
+            <br>
+            <label for="duration">Duration (minutes):</label>
+            <input type="number" id="Duration" name="duration" required>
+            <br>
+            <label for="ageRating">Age Rating:</label>
+            <input type="text" id="AgeRating" name="ageRating" required>
+            <br>
+            <label for="releaseDate">Release Date:</label>
+            <input type="date" id="ReleaseDate" name="releaseDate" required>
+            <br>
+            <label for="finalShowing">Final Showing Date:</label>
+            <input type="date" id="FinalShowing" name="finalShowing">
+            <br>
+            <label for="description">Description:</label>
+            <textarea id="Description" name="description"></textarea>
+            <br>
+            <button type="submit">Add Movie</button>
+        </form>
+
+        <h3>Movie List</h3>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Genre</th>
+                    <th>Duration</th>
+                    <th>Age Rating</th>
+                    <th>Release Date</th>
+                    <th>Final Showing</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="movTable"></tbody>
+        </table>     
+<br> 
+       
+<h2>Screening Management</h2>
+<h3>Add Screening</h3>
+
+<form id="LHScrForm">
+
+    <label for="MovieID">Movie ID:</label>
+    <input type="number" id="MovieID" required>
+    <br>
+    <label for="ScreenNum">Screen Number:</label>
+    <input type="number" id="ScreenNum" required>
+    <br>
+    <label for="ScreenDate">Screen Date:</label>
+    <input type="date" id="ScreenDate" required>
+    <br>
+    <label for="ScreenTime">Screen Time:</label>
+    <input type="time" id="ScreenTime" required>
+    <br>
+    <label for="ScreenFormat">Screen Format:</label>
+    <select id="ScreenFormat" required>
+        <option value="">Select format</option>
+        <option value="Standard">Standard</option>
+        <option value="3D">3D</option>
+        <option value="Subtitled">Subtitled</option>
+    </select>
+    <br>
+    <button type="submit" id="scrSubmit">Add Screening</button>
+
+</form>
+
+<h3>Screening List</h3>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Screening ID</th>
+            <th>Movie ID</th>
+            <th>Movie Title</th>
+            <th>Screen Number</th>
+            <th>Screen Date</th>
+            <th>Screen Time</th>
+            <th>Screen Format</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody id="scrTable"></tbody>
+</table>
+<script src="movie.js"></script>
+<script src="screen.js"></script>
+    </body>
+</html>
