@@ -55,9 +55,9 @@ document.getElementById('LHScrForm').addEventListener('submit', async (e) => {
         });
     }
     if (response.ok) {
-       alert('Screening added successfully!');
+       alert('Screening added');
     } else {
-        alert('Could not add screening!');
+        alert('Couldnt add screening');
     }
 
     document.getElementById('LHScrForm').reset();
@@ -72,7 +72,7 @@ async function delScr(id) {
         const response = await fetch(`http://localhost:3000/api/screenings/${id}`, {
             method: 'DELETE'
         });
-
+        
         if (response.ok) {
             alert('Screening deleted successfully!');
             getScr();

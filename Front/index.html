@@ -38,6 +38,7 @@
         <table border="1">
             <thead>
                 <tr>
+                    <th>ID</th>
                     <th>Title</th>
                     <th>Genre</th>
                     <th>Duration</th>
@@ -53,7 +54,7 @@
 <br> 
        
 <h2>Screening Management</h2>
-<h3>Add Screening</h3>
+<h3>Create Screening</h3>
 
 <form id="LHScrForm">
 
@@ -98,7 +99,89 @@
     </thead>
     <tbody id="scrTable"></tbody>
 </table>
+
+<h2>Staff Management</h2>
+<h3>Manage Staff</h3>
+<form id="LHStfForm">
+    <label for="FirstName">First Name:</label>
+    <input type="text" id="FirstName" name="firstName" required>
+    <br>
+    <label for="LastName">Last Name:</label>
+    <input type="text" id="LastName" name="lastName" required>
+    <br>
+    <label for="Email">Email:</label>
+    <input type="email" id="Email" name="email" required>
+    <br>
+    <label for="Phone">Phone:</label>
+    <input type="text" id="Phone" name="phone" required>
+    <br>
+    <label for="JobRole">Job Role:</label>
+    <select id="JobRole" name="jobRole" required>
+       <option value="">Select Job Role</option>
+        <option value="Manager">Manager</option>
+        <option value="Cleaning">Cleaning</option>
+    </select>
+    <button type="submit" id="stfSubmit">Add Staff</button>
+</form>
+
+<h3>Staff List</h3>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Staff ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Job Role</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody id="stfTable"></tbody>
+</table>
+<br>
+<h3>Screen Cleaning Management</h3>
+
+<form id="LHClnForm">
+    <label for="StaffID">Staff Member:</label>
+    <select id="ClnStaffID" required>
+        <option value="">Select Staff Member</option>
+    </select>
+<br>
+<label for="ScreeningID">Screening:</label>
+<select id="ScreeningID" required>
+    <option value="">Select Screening</option>
+</select>
+<br>
+<label for="CleaningStat">Cleaning Status:</label>
+<select id="CleaningStat" required>
+    <option value="">Select Status</option>
+    <option value="Pending">Pending</option>
+    <option value="In Progress">In Progress</option>
+    <option value="Completed">Completed</option>
+</select>
+<br>
+
+<button type="submit" id="clnSubmit">Add Cleaning Task</button>
+</form>
+
+<h3>Screen Cleaning Task Board</h3>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Cleaning Task ID</th>
+            <th>Staff Member</th>
+            <th>Screening</th>
+            <th>Cleaning Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody id="clnTable"></tbody>
+</table>
+
 <script src="movie.js"></script>
 <script src="screen.js"></script>
+<script src="staff.js"></script>
+<script src="clean.js"></script>
     </body>
 </html>
