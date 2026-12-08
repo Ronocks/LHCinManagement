@@ -25,6 +25,14 @@ async function getMov(req, res){
     });
 }
 
+document.getElementById('movSearch').addEventListener('input', function() {
+    const search = this.value.toLowerCase();
+    const rows = document.getElementById('movTable').getElementsByTagName('tr');
+    for (let row of rows) {
+        row.style.display = row.textContent.toLowerCase().includes(search) ? '' : 'none';
+    }
+});
+
 document.getElementById('LHMovForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const newMov = {

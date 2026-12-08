@@ -26,6 +26,23 @@ async function getScr(){
     });
 }
 
+document.getElementById('clnSearch').addEventListener('input', function() {
+    const search = this.value.toLowerCase();
+    const rows = document.getElementById('clnTable').getElementsByTagName('tr');
+    for (let row of rows) {
+        row.style.display = row.textContent.toLowerCase().includes(search) ? '' : 'none';
+    }
+});
+
+document.getElementById('scrSearch').addEventListener('input', function() {
+    const search = this.value.toLowerCase();
+    const rows = document.getElementById('scrTable').getElementsByTagName('tr');
+
+    for (let row of rows) {
+        row.style.display = row.textContent.toLowerCase().includes(search) ? '' : 'none';
+    }
+});
+
 document.getElementById('LHScrForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const newScr = {
