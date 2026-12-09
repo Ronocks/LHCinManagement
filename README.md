@@ -24,11 +24,15 @@ Staff: employ new staff members and record them here for timetable management an
 <br>
 Cleaning: create cleanings after some screenings and update the current statuses for cleaning checklist.
 <br>
-I described the likelihood of each table being used in terms of the purpose of them to highlight to you why I believe this information system can be a huge help for these managers that have to handle so much data on the daily. Important to note that these are the general business requirements and any additional features could possibly be implemented at a later date such as logins for security or new features.
+I described the likelihood of each table being used in terms of the purpose of them to highlight to you why I believe this information system can be a huge help for these managers that have to handle so much data on the daily. Some general requirements while not necessary, are valid points to be added to reduce the amount of human errors made when submitting data. This includes allowing our managers to edit these tables freely with the frontend forms with simple navigation and ensure that all data is within their given perimeters and rules. Important to note that these are the general business requirements and any additional features could possibly be implemented at a later date such as logins for security or new features.
 ### Further Requirements
-When reflecting back on how the database will operate on the daily I also decided to include a search option that helps navigate most of the tables alot easier. I decided to add this to 3 of the 4 table lists as i felt the staff table didn't necessarily require it since for such small cinemas that this is intended for, the amount of staff wouldn't be large enough to matter. Some further implementations are considered for later development potentially including more page navigation, filtering options and more user intractability with the application. 
+When reflecting back on how the database will operate on the daily I also decided to include a search option that helps navigate most of the tables alot easier. I decided to add this to 3 of the 4 table lists as i felt the staff table didn't necessarily require it since for such small cinemas that this is intended for, the amount of staff wouldn't be large enough to matter. Some further implementations are considered for later development potentially include the following:
+- User validation: cinema managers need to login to access this critical information and make changes, could be based on staff table credentials?
+- Sorting: since how small based this cinema is it didn't feel necessary, but could use it if LH advances to a larger scale
+- Reporting: could display upcoming screenings and connected cleanings in relation to when the screenings end
+- More navigation/tables: at a much later stage implement a tab system to house each table feature and maybe add more such as snack features or staff timetables?
 ## Database Design
-Using Microsoft SQL Server to manage and store the data, I created a database named 10634766Cinema as well as four tables to reflect our requirements mentioned above:
+Using Microsoft SQL Server to manage and store the data. I felt MSS was appropriate because of how the system uses structured relational data. The relations between tables and constraints behind them which you will see need to be exact, so MSS was a perfect candidate for this purpose. I created a database named 10634766Cinema as well as four tables to reflect our requirements mentioned above:
 <br>
 Movies: MovieID, Title, Genre, Duration, AgeRating, ReleaseDate, FinalShowing, Description
 <br>
@@ -46,6 +50,9 @@ These tables are connected using primary and foreign keys throughout so the syst
 4. Unique staff emails
 5. Cleaning status set to pending by default, with options for in progress or completed
 6. No duplicate staff for cleanings
+### Database Diagram
+<img width="1083" height="841" alt="image" src="https://github.com/user-attachments/assets/4773e495-7ed3-4391-936e-737e72f9f014" />
+
 
 ## System Architecture
 The system operates using your typical client-server architecture consisting of a frontend, backend and database
@@ -58,7 +65,7 @@ I developed the frontend using a mixture of basic HTML, CSS and JavaScript for a
 The backend uses Node.js and Express.js to function. Within the back folder are subfolders controllers and routes which handle the requests sent in and correctly directs them to their respected functions. These backend functions can receive API requests, process application logic and communicate with the database for retrieval and display. Folders and files include:
 - Routes -> Defines API endpoints and HTTP methods of each operation for front
 - Controllers -> application logic and SQL queries for CRUD
-- Server.js -> main entry point for backend
+- Server.js -> main entry point for backend, enables JSON requests handling and lsitens on port 3000 to connect to SQL through shared connection pool.
 - Db.js -> shared connection pool for controllers to execute db queries
 ### Database
 As discussed prior, I opted to use Microsoft SQL Server instead of non-sql for the tables as I felt it more beneficial with brainstorming and creation to use SQL. 
@@ -84,13 +91,18 @@ Nearly the whole application rely on the API endpoints created to allow the fron
 - POST: adds movies, screenings, staff, cleanings record from db
 - PUT: updates movies, screenings, staff, cleaning from record db
 - DELETE: deletes movies, screenings, staff, cleanings from records db
+  <br>
 Reminder that the fronend uses fetch() for these operations to retrieve the information changes.
+- GET: /api/movies , /api/screenings , /api/staff , /api/cleaning
+- POST: /api/movies , /api/screenings , /api/staff , /api/cleaning
+- PUT: /api/movies/:id , /api/screenings/:id , /api/staff/:id , /api/cleaning/:id
+- DELETE: /api/movies/:id , /api/screenings/:id , /api/staff/:id , /api/cleaning/:id
 ## Testing
 Testing for the cinema application was decided with both Jest and Supertest for both unit tests and an integration test. This was one of the last steps when creating this project for myself and was heavily assisted with the use of AI which I'll highlight at the attribution.
 ### Unit Testing
 So I created four files for unit testing, each representing the Javascript controller files for CRUD operations with each table. The tests use a mocked database connection to test controller behaviour without touching the actual local SQL one. They check all db operations are successful and should return 16 out of 16 green lights of approval displaying everything is responding as expected.
 ### Integration
-Slightly different now from unit testing now with Supertest, this test send a GET request only to movies through Express and checks for a HTTP status 200 and at least one movie back. This confirms that our actual SQL Server database is up and running as it should be, unlike unit testing. If everything works after running 'npm test' in the terminal we should get 17 out of 17 returned with all five tests passed, knowing API endpoints and db connections are secure.
+Slightly different now from unit testing now with Supertest, this test send a GET request only to movies through Express and checks for a HTTP status 200 and contains movie records from the actual SQL server database. This confirms that our actual SQL Server database is up and running and that the express application, API routes and controllers are connected as it should be, unlike unit testing. If everything works after running 'npm test' in the terminal we should get 17 out of 17 returned with all five tests passed, knowing API endpoints and db connections are secure.
 ## How To Run Project
 ### Technology Requirements
 - Node.js
