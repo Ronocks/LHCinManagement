@@ -15,14 +15,20 @@ Cleaning Management -> manage cleanings for all screenings, allocating staff for
 The application was developed using Javascipt, Node.js, Express and Microsoft SQL Server and follows CRUD operations (create, read, update, delete) so any of the four tables mentioned can add new data that can be read and then either update or delete said data. I will also mention the implementation of unit testing and API calling that brings the entire system together.
 ## System Requirements
 So the main intended users for this system are managers at our independent cinema location that can maintain and manage records and data that needs to be updated daily based on cinema limitations. That being said we know this system targets four sectors of management.
-<br>
-Movies: add new releases or older movies being brought back for showings, view the history of all films played, edit movie details in case of miscommunication in details and delete a record in case of permanent ban etc.
-<br>
-Screenings: create screenings for everyday that includes the film being played at the allocated time, view all screenings for management, update a screenings for the case of format changes and delete screenings if overlap occurs
-<br>
-Staff: employ new staff members and record them here for timetable management and roles. Change information if they have new position or contact info, remove them if leaving.
-<br>
-Cleaning: create cleanings after some screenings and update the current statuses for cleaning checklist.
+### Functional
+- Movies: add new releases or older movies being brought back for showings, view the history of all films played, edit movie details in case of miscommunication in details and delete a record in case of permanent ban etc.
+- Screenings: create screenings for everyday that includes the film being played at the allocated time, view all screenings for management, update a screenings for the case of format changes and delete screenings if overlap occurs
+- Staff: employ new staff members and record them here for timetable management and roles. Change information if they have new position or contact info, remove them if leaving.
+- Cleaning: create cleanings after some screenings and update the current statuses for cleaning checklist.
+- Searching: To navigate our tables, implement a basic search function amongst the tables to search for relevant movies, screenings and cleanings
+- Data Validation: Require essential information when applying CRUD to prevent invalid data types
+- Storage: Store all data in an SQL Server database and retrieve said data through backend API
+### Non-Functional
+- Navigation: application should house everything on one page without  any confusing front end features and visual clutter
+- Performance: system should display all data accordingly with accuracy and unnecessary data following integrity rules
+- File Layout: simple repository navigtion with 3 main files for front, back and tests
+- Security: db credentials should be stored in environment variables
+- Compatibility: accessible on most web browsers with standard technologies.
 <br>
 I described the likelihood of each table being used in terms of the purpose of them to highlight to you why I believe this information system can be a huge help for these managers that have to handle so much data on the daily. Some general requirements while not necessary, are valid points to be added to reduce the amount of human errors made when submitting data. This includes allowing our managers to edit these tables freely with the frontend forms with simple navigation and ensure that all data is within their given perimeters and rules. Important to note that these are the general business requirements and any additional features could possibly be implemented at a later date such as logins for security or new features.
 ### Further Requirements
