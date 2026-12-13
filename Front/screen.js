@@ -1,3 +1,4 @@
+//AI Help: some minor assistance fixing errors and validating functions 
 let scrEM = false;
 let scrEID = null;
 
@@ -81,7 +82,7 @@ document.getElementById('LHScrForm').addEventListener('submit', async (e) => {
     document.getElementById('scrSubmit').textContent = 'Add Screening';
     scrEM = false;
     scrEID = null;
-    getScr();
+    await getScr();
 });
 
 async function delScr(id) {

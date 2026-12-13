@@ -1,3 +1,4 @@
+//AI Help: very minor, just to verify api links
 const express  = require('express');
 const router = express.Router();
 const {getMov, addMov, updMov, delMov} = require('../controllers/movieC');

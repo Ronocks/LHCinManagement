@@ -1,3 +1,4 @@
+//AI Help: provided a good bit of guidance with creating and structuring tests
 jest.mock('../Back/db', () => {
     const mockRequest = {
     input: jest.fn().mockReturnThis() ,

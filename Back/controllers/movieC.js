@@ -1,3 +1,4 @@
+//AI Help: some formating and function validation/fixing
 const {sql, poolPromise} = require('../db');
 
 async function getMov(req, res){

@@ -1,3 +1,4 @@
+//AI Help: minor help ensuring connections
 const express = require('express');
 const {poolPromise} = require('./db');
 const movieRoutes = require('./routes/movieR');

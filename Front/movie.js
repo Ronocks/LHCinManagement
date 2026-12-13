@@ -1,3 +1,4 @@
+//AI Help: some minor assistance fixing errors and validating functions 
 let eMode = false;
 let eID = null;
 async function getMov(req, res){

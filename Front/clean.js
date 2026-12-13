@@ -1,3 +1,4 @@
+//AI Help: some minor assistance fixing errors and validating functions 
 let clnEM = false;
 let clnEID = null;
 
@@ -121,7 +122,7 @@ document.getElementById('LHClnForm').addEventListener('submit', async function(e
         clnEID = null;
         document.getElementById('clnSubmit').textContent = 'Add Cleaning Assignment';
 
-        getCln();
+        await getCln();
 
     } catch (error) {
         console.error(error);

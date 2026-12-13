@@ -1,3 +1,4 @@
+//AI Help: clarified how to successfully connect to SQL with tutorial and structure
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
 const sql = require('mssql');

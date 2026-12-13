@@ -1,3 +1,4 @@
+//AI Help: provided a good bit of guidance with creating and structuring tests
 const request = require('supertest');
 const app = require('../Back/server');
 const { poolPromise } = require('../Back/db');

@@ -1,3 +1,4 @@
+//AI Help: some minor assistance fixing errors and validating functions 
 let stfEM = false;
 let stfEID = null;
 async function getStf(req, res){
@@ -62,7 +63,7 @@ document.getElementById('LHStfForm').addEventListener('submit', async function(e
 
 
 
-    if (response.ok) {
+    if (!response.ok) {
         const error = await response.text();
         alert(error);
         return;
@@ -72,7 +73,7 @@ document.getElementById('LHStfForm').addEventListener('submit', async function(e
     stfEM = false;
     stfEID = null;
     document.getElementById('stfSubmit').textContent = 'Add Staff Member';
-    getStf();
+    await getStf();
 } catch (error) {
     console.error(error);
     alert('Failed to add/update staff member.');
