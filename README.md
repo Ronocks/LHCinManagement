@@ -135,8 +135,8 @@ Lastly once everything before is completed you can run the project from VS with 
 - Jest - Jest (2017). Jest · 🃏 delightful JavaScript testing.https://jestjs.io/.
 - Supertest - npm. (n.d.). Supertest.https://www.npmjs.com/package/supertest.
 ### Generative AI Assistance
-I used OpenAI ChatGPT as a tool for development through the building of the project. The extent that this tool was used includes the following:
+I used OpenAI ChatGPT as a tool for development through the building of the project. Any code that was suggested was reviewed, adapted and tested by myself and implemented with my own hand. I have added comment throughout the code to the extent this was used in each file.  The extent that this tool was used includes the following:
 - Explaining the back and front end development concepts
-- Connecting the backend database to our front end through db.js and server.js
+- Connecting the backend SQL database to the front end through db.js and server.js
 - Assistance with some function bugs and search tool withing the back controllers and frontend operations with JavaScript
 - Nearly full development with unit and integration testing
