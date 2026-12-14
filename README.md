@@ -138,5 +138,6 @@ Lastly once everything before is completed you can run the project from VS with 
 I used OpenAI ChatGPT as a tool for development through the building of the project. Any code that was suggested was reviewed, adapted and tested by myself and implemented with my own hand. I have added comment throughout the code to the extent this was used in each file.  The extent that this tool was used includes the following:
 - Explaining the back and front end development concepts
 - Connecting the backend SQL database to the front end through db.js and server.js
+- Assistance development of js files (extent mentioned in files)
 - Assistance with some function bugs and search tool withing the back controllers and frontend operations with JavaScript
 - Nearly full development with unit and integration testing
